@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Test only: the popup in a normal tab, with chrome.* replaced by localStorage. Serve the chrome-extension folder and open /tools/preview.html -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../extension/popup.css"><title>Popup preview</title></head>
+<body style="outline:1px solid #ccc">
+<script>
+  const store = {
+    async get(key) { const all = JSON.parse(localStorage.getItem('ext') || '{}'); return typeof key === 'string' ? { [key]: all[key] } : all; },
+    async set(obj) { const all = JSON.parse(localStorage.getItem('ext') || '{}'); localStorage.setItem('ext', JSON.stringify({ ...all, ...obj })); },
+  };
+  // ?from=BKK&lang=en&currency=usd starts with those settings (for screenshots).
+  const q = new URLSearchParams(location.search);
+  if (q.has('from') || q.has('lang')) localStorage.setItem('ext', JSON.stringify({ settings: { from: q.get('from') || '', lang: q.get('lang') || 'en', currency: q.get('currency') || '' } }));
+  window.badge = '';
+  window.chrome = Object.assign(window.chrome || {}, {
+    storage: { local: store },
+    i18n: { getUILanguage: () => new URLSearchParams(location.search).get('ui') || 'en' },
+    action: { setBadgeText: ({ text }) => (window.badge = text) },
+  });
+</script>
+<script type="module">
+  const html = await (await fetch('../extension/popup.html')).text();
+  document.body.insertAdjacentHTML('beforeend', new DOMParser().parseFromString(html, 'text/html').body.innerHTML.replaceAll('icons/', '../extension/icons/'));
+  await import('../extension/popup.js');
+</script>
+</body></html>

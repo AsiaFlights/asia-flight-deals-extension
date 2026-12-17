@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Asia Flight Deals</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header class="head">
+      <img src="icons/logo-64.png" width="32" height="32" alt="" />
+      <h1 id="title">Asia Flight Deals</h1>
+      <button id="gear" class="icon" type="button" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+      </button>
+    </header>
+
+    <form id="settings" class="settings" hidden>
+      <label><span id="l-from">From</span><select id="from"></select></label>
+      <label><span id="l-lang">Language</span><select id="lang"></select></label>
+      <label><span id="l-currency">Currency</span><select id="currency"></select></label>
+      <button id="done" class="primary" type="submit">Done</button>
+    </form>
+
+    <main id="main">
+      <p id="hint" class="hint" hidden></p>
+      <ul id="list" class="list"></ul>
+      <p id="status" class="status" hidden></p>
+    </main>
+
+    <footer class="foot">
+      <a id="search" class="primary" target="_blank" rel="noopener">Search flights</a>
+      <a id="more" target="_blank" rel="noopener">More cheap flights →</a>
+      <p id="note" class="note"></p>
+    </footer>
+  </body>
+</html>
